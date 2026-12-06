@@ -1,0 +1,21 @@
+# Server
+PORT=5001
+CORS_ORIGIN=http://localhost:5173
+
+# Database
+MONGO_URI=mongodb://127.0.0.1:27017
+DB_NAME=synthesize
+
+# LLM provider: groq | openrouter | openai | gemini | anthropic
+LLM_PROVIDER=groq
+LLM_API_KEY=
+# Optional overrides
+LLM_MODEL=
+LLM_BASE_URL=
+
+# Limits (optional; defaults are tuned per provider)
+LLM_MAX_TOKENS=
+LLM_CONCURRENCY=
+MAX_INPUT_CHARS=400000
+CHUNK_CHARS=
+MAX_UPLOAD_MB=10
