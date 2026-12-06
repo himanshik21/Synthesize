@@ -1,9 +1,6 @@
-## Synthesize (AI Summary Agent)
+## Synthesize - AI Summary Agent
 
 *Synthesize is an AI summary agent that turns almost anything into a clear summary: web articles, YouTube videos, Google Docs, GitHub repos, PDFs, Word files or your own lecture notes. Every summary comes in plain English and in technical depth, at the length you choose, with key points, glossary, action items and flashcards on request. You can then chat with the source and every summary is saved in MongoDB. The backend (Node.js / Express) handles extraction, summarizing, chat and history. The frontend (React + Vite) delivers a modern, minimal, light UI that works as an app on phones and a dashboard on desktop.*
-
-## Full App Flow Inshort
-A user pastes a link, drops a file or pastes notes and picks a length and audience. The backend works out what the source is, extracts clean text, condenses long sources in chunks, asks the LLM for a structured summary and saves it to MongoDB. The frontend shows it in tabs (Overview, Plain English, Technical, Key points, Glossary, Flashcards) and lets the user ask follow-up questions that are answered only from the source.
 
 ## Features
 - Any source: web articles, YouTube (captions), public Google Docs, GitHub repos (README), PDF, DOCX, TXT, MD, SRT, VTT, or pasted text.
@@ -11,15 +8,10 @@ A user pastes a link, drops a file or pastes notes and picks a length and audien
 - Two voices: Layman (no jargon, analogies) and Technical (precise terms), or both side by side.
 - Extras: key points, glossary, action items and study flashcards.
 - Focus prompt such as "focus on pricing" or "exam topics", and 14 output languages.
-- Chat with the source: follow-up questions answered only from the source text, saved with the summary.
+- Chat with the AI: follow-up questions answered only from the source text, saved with the summary.
 - History, saved summaries and search, with rename, save and delete.
 - Regenerate the same source at a different length, audience or language.
 - Export as Markdown, download `.md` or print to PDF.
-- Long documents are split into chunks and condensed first, so big PDFs fit any model.
-- Pluggable AI provider: Groq, OpenRouter, OpenAI, Gemini or Anthropic through one env variable.
-- No login needed: history is kept per browser with an anonymous client id.
-- Modern minimal UI: pastel tiles, pill controls, floating tab bar on phones, sidebar and two-column layout on desktop, a full-screen processing view and branded toasts and dialogs.
-- Backend-driven options: lengths, audiences, extras and languages come from the API, not the UI code.
 
 # App Architecture
 
