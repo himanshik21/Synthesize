@@ -331,7 +331,6 @@ AI-Article-Summarizer/
 ├── backend/
 │   ├── package.json
 │   ├── envsample.txt
-│   ├── test/                (unit tests)
 │   └── src/
 │       ├── index.js
 │       ├── app.js
@@ -460,15 +459,6 @@ VITE_API_URL=
 **Frontend:** `http://localhost:5173`
 
 > macOS note: port 5000 is used by AirPlay, which is why the API defaults to 5001.
-
-### Tests
-
-```bash
-cd backend
-
-# Chunking, JSON recovery and URL parsing
-npm test
-```
 
 ## API Reference
 *RESTful endpoints. All responses use `{ statusCode, message, data, success }`; errors use `{ success: false, statusCode, message, errors }`.*
