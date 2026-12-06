@@ -2,6 +2,8 @@
 
 *Synthesize is an AI summary agent that turns almost anything into a clear summary: web articles, YouTube videos, Google Docs, GitHub repos, PDFs, Word files or your own lecture notes. Every summary comes in plain English and in technical depth, at the length you choose, with key points, glossary, action items and flashcards on request. You can then chat with the source and every summary is saved in MongoDB. The backend (Node.js / Express) handles extraction, summarizing, chat and history. The frontend (React + Vite) delivers a modern, minimal, light UI that works as an app on phones and a dashboard on desktop.*
 
+## Live @ [https://synthesize-with-himanshi.vercel.app](https://synthesize-with-himanshi.vercel.app)
+
 ## Features
 - Any source: web articles, YouTube (captions), public Google Docs, GitHub repos (README), PDF, DOCX, TXT, MD, SRT, VTT, or pasted text.
 - Five lengths: TL;DR, Bullets, Short, One-pager and Full document.
