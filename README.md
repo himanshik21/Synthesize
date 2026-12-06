@@ -1,4 +1,4 @@
-## Synthesize - AI Summary Agent
+## Synthesize - AI Powered Reading Assistant
 
 <img width="1672" height="941" alt="Synthesize AI Reading Assistant Hero" src="https://github.com/user-attachments/assets/11c2a384-937f-4cd5-b1da-020d4d8c653a" />
 
