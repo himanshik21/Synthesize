@@ -11,7 +11,6 @@
 - Five lengths: TL;DR, Bullets, Short, One-pager and Full document.
 - Two voices: Layman (no jargon, analogies) and Technical (precise terms), or both side by side.
 - Extras: key points, glossary, action items and study flashcards.
-- Focus prompt such as "focus on pricing" or "exam topics", and 14 output languages.
 - Chat with the AI: follow-up questions answered only from the source text, saved with the summary.
 - History, saved summaries and search, with rename, save and delete.
 - Regenerate the same source at a different length, audience or language.
