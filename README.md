@@ -24,7 +24,7 @@ flowchart TB
     API["API Layer (Express)<br>Meta | Summaries | Chat"]
     EX["Extractors<br>Web | YouTube | Google Docs | GitHub | PDF | DOCX | Text"]
     SUM["Summarizer<br>Chunk | Condense | Structured summary | Chat"]
-    LLM["LLM Provider<br>Groq | OpenRouter | OpenAI | Gemini | Anthropic"]
+    LLM["LLM Provider<br>Gemini | OpenRouter | OpenAI | Anthropic"]
     DB["Database (MongoDB)<br>Summaries with embedded chat"]
 
     F --> API
@@ -67,7 +67,7 @@ flowchart TB
 Chat sends the last turns plus the stored source context to the LLM and appends both messages to the summary. Regenerate re-runs the stored source with new options and replaces the result.
 
 ### `06` LLM Providers
-`services/llm/index.js` has one small adapter per API shape (OpenAI-compatible, Anthropic, Gemini) behind a single `complete()` function. Groq, OpenRouter and OpenAI share the OpenAI-compatible adapter.
+`services/llm/index.js` has one small adapter per API shape (OpenAI-compatible, Anthropic, Gemini) behind a single `complete()` function. OpenRouter and OpenAI share the OpenAI-compatible adapter.
 
 ### `07` Backend-Driven Options
 **`GET /api/meta`** returns every length, audience, extra and language plus the AI status, so the New and Settings screens build themselves from the server.
@@ -165,7 +165,7 @@ Chat sends the last turns plus the stored source context to the LLM and appends 
 <th>Service</th>
 <th>Key needed</th>
 </tr>
-<tr><td>LLM</td><td>Groq (default), OpenRouter free models, Google Gemini</td><td>Yes (free)</td></tr>
+<tr><td>LLM</td><td>Google Gemini (default), OpenRouter free models</td><td>Yes (free)</td></tr>
 <tr><td>JS-heavy pages</td><td>Jina Reader (<code>r.jina.ai</code>)</td><td>No</td></tr>
 <tr><td>YouTube details</td><td>YouTube oEmbed</td><td>No</td></tr>
 <tr><td>YouTube transcript</td><td><code>youtube-transcript</code></td><td>No</td></tr>
@@ -383,7 +383,7 @@ AI-Article-Summarizer/
 </td>
 <td>
 <strong>LLM API key</strong><br>
-<sub>Free key from Groq</sub>
+<sub>Free key from Google AI Studio</sub>
 </td>
 </tr>
 </table>
@@ -391,7 +391,7 @@ AI-Article-Summarizer/
 ### `01` Get Your Credentials
 
 1. **MongoDB:** create a free cluster at mongodb.com/atlas, add a database user, allow your IP and copy the connection string (without a database name). Or run MongoDB locally.
-2. **LLM key:** sign up at console.groq.com and create an API key. OpenRouter, Gemini, OpenAI and Anthropic keys work too.
+2. **LLM key:** create a Gemini API key at aistudio.google.com/apikey. OpenRouter, OpenAI and Anthropic keys work too.
 
 ### `02` Backend Setup
 
@@ -419,19 +419,20 @@ CORS_ORIGIN=http://localhost:5173
 MONGO_URI=mongodb://127.0.0.1:27017
 DB_NAME=synthesize
 
-# LLM provider: groq | openrouter | openai | gemini | anthropic
-LLM_PROVIDER=groq
+# LLM provider: gemini | openrouter | openai | anthropic
+LLM_PROVIDER=gemini
 LLM_API_KEY=your-api-key
 
-# Optional overrides (example: openai/gpt-oss-120b on Groq)
-LLM_MODEL=
+# Model name (Gemini example: gemini-3.5-flash-lite)
+LLM_MODEL=gemini-3.5-flash-lite
+
+# Optional override of the API base URL
 LLM_BASE_URL=
 
-# Optional limits (defaults are tuned per provider; Groq's free tier allows
-# about 8k tokens per minute, so long sources are summarized in small steps)
+# Optional limits (defaults are tuned per provider)
 LLM_MAX_TOKENS=
 LLM_CONCURRENCY=
-MAX_INPUT_CHARS=400000
+MAX_INPUT_CHARS=
 CHUNK_CHARS=
 MAX_UPLOAD_MB=10
 ```

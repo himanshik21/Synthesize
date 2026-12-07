@@ -8,13 +8,10 @@ import { ApiError } from "../../utils/ApiError.js";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Seconds to wait before retrying, from Retry-After or Groq's "58.6s" / "1m2s" reset headers. */
+/** Wait before retrying a rate-limited call: Retry-After if the provider sends it. */
 function retryDelayMs(res) {
   const ra = Number(res.headers.get("retry-after"));
-  if (ra > 0) return ra * 1000;
-  const m = (res.headers.get("x-ratelimit-reset-tokens") || "").match(/(?:(\d+)m)?(?:([\d.]+)s)?/);
-  const ms = m ? (Number(m[1] || 0) * 60 + Number(m[2] || 0)) * 1000 : 0;
-  return ms || 8000;
+  return ra > 0 ? ra * 1000 : 8000;
 }
 
 async function post(url, headers, body, attempt = 0) {
@@ -27,6 +24,13 @@ async function post(url, headers, body, attempt = 0) {
   if (res.status === 429 && attempt < 3) {
     const wait = Math.min(retryDelayMs(res) + 500, 65_000);
     console.warn(`LLM rate limited, retrying in ${Math.round(wait / 1000)}s (attempt ${attempt + 1})`);
+    await sleep(wait);
+    return post(url, headers, body, attempt + 1);
+  }
+  // Provider overloaded or briefly down (Gemini: "high demand" 503): back off and retry.
+  if ([500, 502, 503, 504].includes(res.status) && attempt < 3) {
+    const wait = 4000 * 2 ** attempt;
+    console.warn(`LLM temporarily unavailable (${res.status}), retrying in ${wait / 1000}s (attempt ${attempt + 1})`);
     await sleep(wait);
     return post(url, headers, body, attempt + 1);
   }
@@ -46,7 +50,6 @@ const openaiCompat = {
     const extra = { ...(env.llm.provider === "openrouter" && { "X-Title": "Synthesize" }) };
     const data = await post(`${baseUrl}/chat/completions`, { authorization: `Bearer ${apiKey}`, ...extra }, {
       model, temperature: 0.3, max_tokens: maxTokens,
-      ...(/gpt-oss/.test(model) && { reasoning_effort: "low" }), // keep hidden reasoning short
       messages: [{ role: "system", content: system }, ...messages],
       ...(json && env.llm.provider !== "openrouter" && { response_format: { type: "json_object" } }),
     });
@@ -72,11 +75,15 @@ const gemini = {
       contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
       generationConfig: { temperature: 0.3, maxOutputTokens: maxTokens, ...(json && { responseMimeType: "application/json" }) },
     });
-    return data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") ?? "";
+    const cand = data.candidates?.[0];
+    if (!cand) throw ApiError.unprocessable(`Gemini blocked this request${data.promptFeedback?.blockReason ? ` (${data.promptFeedback.blockReason})` : ""}.`);
+    const text = cand.content?.parts?.map((p) => p.text || "").join("") ?? "";
+    if (!text && cand.finishReason === "MAX_TOKENS") throw ApiError.upstream("Gemini used its whole output budget thinking. Raise LLM_MAX_TOKENS or pick a lighter model.");
+    return text;
   },
 };
 
-const providers = { groq: openaiCompat, openrouter: openaiCompat, openai: openaiCompat, anthropic, gemini };
+const providers = { openrouter: openaiCompat, openai: openaiCompat, anthropic, gemini };
 
 export const llmConfigured = () => Boolean(env.llm.apiKey);
 

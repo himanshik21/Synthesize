@@ -29,7 +29,7 @@ export async function condense(text) {
   for (let pass = 0; pass < 3 && current.length > env.limits.chunkChars; pass++) {
     const chunks = chunkText(current);
     const notes = await mapLimit(chunks, env.llm.concurrency, (c, i) =>
-      complete({ system: CHUNK_SYSTEM, messages: [{ role: "user", content: chunkPrompt(c, i, chunks.length) }], maxTokens: 1800 }));
+      complete({ system: CHUNK_SYSTEM, messages: [{ role: "user", content: chunkPrompt(c, i, chunks.length) }], maxTokens: 900 }));
     current = notes.join("\n\n");
   }
   return current;

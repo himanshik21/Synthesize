@@ -25,6 +25,8 @@ export default function ProcessingScreen() {
         </div>
       </div>
 
+      {sec >= 20 && <p className="max-w-xs text-center text-sm text-zinc-500">Long sources take a minute or two. Hang tight, it is still working.</p>}
+
       <div className="card w-full max-w-sm p-5">
         <p className="mb-3 flex items-center gap-2 text-sm font-bold"><Sparkles className="h-4 w-4" />Live notes</p>
         <ul className="space-y-2.5">

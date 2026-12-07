@@ -40,7 +40,7 @@ export function buildSummaryPrompt({ source, options }) {
 }
 
 export const CHUNK_SYSTEM = `You condense one section of a longer document into dense, faithful working notes.
-Keep every concrete fact, figure, name, definition, step and argument. Drop filler. Use compact bullet points. Plain text only, no JSON.`;
+Keep every concrete fact, figure, name, definition, step and argument. Drop filler. Use compact bullet points. Maximum 450 words. Plain text only, no JSON.`;
 
 export const chunkPrompt = (text, i, n) => `Section ${i + 1} of ${n}. Condense into detailed notes:\n\n${text}`;
 
