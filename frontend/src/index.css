@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 @layer base {
-  html { @apply antialiased; -webkit-tap-highlight-color: transparent; }
-  body { @apply bg-canvas font-sans text-ink; background-image: radial-gradient(70% 38% at 50% -8%, #dff5ec 0%, transparent 70%); background-repeat: no-repeat; }
+  html { @apply antialiased; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+  body { @apply min-h-[100dvh] overflow-x-clip bg-canvas font-sans text-ink; background-image: radial-gradient(70% 38% at 50% -8%, #dff5ec 0%, transparent 70%); background-repeat: no-repeat; }
   h1, h2, h3 { @apply tracking-tight; }
   ::selection { @apply bg-lime; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-ink; }
@@ -13,7 +13,7 @@
 
 @layer components {
   .card { @apply rounded-4xl bg-white shadow-soft; }
-  .field { @apply w-full rounded-2xl border border-transparent bg-canvas px-4 py-3 text-sm placeholder:text-zinc-400 transition focus:border-ink focus:bg-white focus:outline-none; }
+  .field { @apply w-full min-w-0 rounded-2xl border border-transparent bg-canvas px-4 py-3 text-base sm:text-sm placeholder:text-zinc-400 transition focus:border-ink focus:bg-white focus:outline-none; }
   .label { @apply mb-2 block text-xs font-semibold text-zinc-500; }
   .scroll-hide { scrollbar-width: none; }
   .scroll-hide::-webkit-scrollbar { display: none; }

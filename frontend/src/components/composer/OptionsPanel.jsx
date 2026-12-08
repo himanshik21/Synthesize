@@ -12,7 +12,7 @@ export default function OptionsPanel({ value, onChange, meta }) {
     <div className="space-y-6">
       <div>
         <span className="label">How long should it be?</span>
-        <ChoiceGroup value={value.length} onChange={(length) => set({ length })} options={opts(meta.lengths)} className="grid-cols-2" />
+        <ChoiceGroup value={value.length} onChange={(length) => set({ length })} options={opts(meta.lengths)} className="grid-cols-1 min-[400px]:grid-cols-2" />
       </div>
       <div>
         <span className="label">Explain it for</span>

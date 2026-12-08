@@ -25,9 +25,9 @@ export function ConfirmProvider({ children }) {
     <Ctx.Provider value={confirm}>
       {children}
       {state && (
-        <div className="fixed inset-0 z-[70] flex items-end justify-center p-4 sm:items-center">
+        <div className="fixed inset-0 z-[70] flex items-end justify-center p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:items-center">
           <div className="absolute inset-0 bg-ink/30 backdrop-blur-sm" onClick={() => close(false)} />
-          <div role="alertdialog" aria-modal="true" aria-labelledby="cd-title" className="relative w-full max-w-sm animate-rise rounded-4xl bg-white p-6 text-center shadow-float">
+          <div role="alertdialog" aria-modal="true" aria-labelledby="cd-title" className="relative max-h-full w-full max-w-sm animate-rise overflow-y-auto rounded-4xl bg-white p-5 sm:p-6 text-center shadow-float">
             <span className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-red-50 text-red-600"><Trash2 className="h-6 w-6" /></span>
             <h2 id="cd-title" className="text-lg font-bold">{state.title}</h2>
             {state.message && <p className="mt-1.5 text-sm text-zinc-500">{state.message}</p>}

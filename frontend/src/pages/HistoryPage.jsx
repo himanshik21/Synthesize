@@ -29,7 +29,7 @@ export default function HistoryPage({ savedOnly = false }) {
       <h1 className="text-4xl font-extrabold tracking-tighter">{savedOnly ? "Saved" : "History"}</h1>
       <div className="relative">
         <Search className="pointer-events-none absolute left-5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search summaries" aria-label="Search" className="w-full rounded-full bg-white py-3.5 pl-12 pr-5 text-sm shadow-soft outline-none placeholder:text-zinc-400 focus:ring-2 focus:ring-ink" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search summaries" aria-label="Search" className="w-full rounded-full bg-white py-3.5 pl-12 pr-5 text-base shadow-soft sm:text-sm outline-none placeholder:text-zinc-400 focus:ring-2 focus:ring-ink" />
       </div>
       {isLoading && <Skeleton className="h-64" />}
       {!isLoading && items.length === 0 && (

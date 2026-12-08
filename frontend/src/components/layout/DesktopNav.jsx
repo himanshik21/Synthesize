@@ -13,7 +13,7 @@ export default function DesktopNav() {
   const { data } = useSummaries("");
   const recent = (data?.items ?? []).slice(0, 8);
   return (
-    <aside className="no-print sticky top-0 hidden h-screen w-72 shrink-0 flex-col gap-6 p-5 lg:flex">
+    <aside className="no-print sticky top-0 hidden h-[100dvh] w-72 shrink-0 flex-col gap-6 p-5 lg:flex">
       <Link to="/" className="flex items-center gap-3 px-2 text-xl font-extrabold tracking-tight"><Logo />Synthesize</Link>
       <Button variant="primary" size="lg" onClick={() => nav("/new")}><Plus className="h-5 w-5" />New summary</Button>
       <nav className="flex flex-col gap-1">

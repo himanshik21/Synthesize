@@ -16,7 +16,7 @@ export default function SourceField({ kind, url, setUrl, text, setText, file, se
           <input
             key={kind} autoFocus type="url" inputMode="url" value={url} onChange={(e) => setUrl(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && onSubmit()} placeholder={k.placeholder} aria-label="Link"
-            className="min-w-0 flex-1 rounded-2xl bg-canvas px-4 py-4 text-[15px] outline-none transition placeholder:text-zinc-400 focus:bg-white focus:ring-2 focus:ring-ink"
+            className="min-w-0 flex-1 rounded-2xl bg-canvas px-4 py-4 text-base outline-none sm:text-[15px] transition placeholder:text-zinc-400 focus:bg-white focus:ring-2 focus:ring-ink"
           />
           {detected && <Tag tone="mint" className="hidden shrink-0 sm:inline-flex">{detected.label}</Tag>}
         </div>
@@ -25,7 +25,7 @@ export default function SourceField({ kind, url, setUrl, text, setText, file, se
         <textarea
           autoFocus rows={8} value={text} onChange={(e) => setText(e.target.value)} aria-label="Notes"
           placeholder="Paste lecture notes, a transcript, an email thread, anything…"
-          className="w-full resize-y rounded-2xl bg-canvas px-4 py-4 text-sm leading-relaxed outline-none transition placeholder:text-zinc-400 focus:bg-white focus:ring-2 focus:ring-ink"
+          className="w-full resize-y rounded-2xl bg-canvas px-4 py-4 text-base leading-relaxed outline-none sm:text-sm transition placeholder:text-zinc-400 focus:bg-white focus:ring-2 focus:ring-ink"
         />
       )}
       {k.mode === "file" && (

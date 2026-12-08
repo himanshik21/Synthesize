@@ -48,7 +48,7 @@ export default function ChatPanel({ summary }) {
       </div>
 
       <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex items-center gap-2 rounded-full bg-canvas p-1.5">
-        <input className="min-w-0 flex-1 bg-transparent px-4 text-sm outline-none placeholder:text-zinc-400" placeholder="Ask a question…" aria-label="Question" value={draft} maxLength={2000} onChange={(e) => setDraft(e.target.value)} />
+        <input className="min-w-0 flex-1 bg-transparent px-4 text-base outline-none sm:text-sm placeholder:text-zinc-400" placeholder="Ask a question…" aria-label="Question" value={draft} maxLength={2000} onChange={(e) => setDraft(e.target.value)} />
         <button type="submit" disabled={!draft.trim() || chat.isPending} aria-label="Send" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-white transition active:scale-95 disabled:opacity-30"><ArrowUp className="h-4 w-4" strokeWidth={2.5} /></button>
       </form>
     </div>

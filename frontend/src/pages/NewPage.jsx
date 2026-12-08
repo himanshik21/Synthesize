@@ -40,7 +40,7 @@ export default function NewPage() {
       <PageHeader title="New summary" close />
       {create.isPending && <ProcessingScreen />}
       {!meta ? <Skeleton className="h-96" /> : (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start">
           <div className="space-y-4">
             <h2 className="text-2xl font-extrabold tracking-tighter">What are we summarizing?</h2>
             <SourcePicker value={kind} onChange={setKind} />
